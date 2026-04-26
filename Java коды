@@ -1,0 +1,85 @@
+import java.util.*;
+
+// Product класы
+class Product {
+    String name;
+    double price;
+    int quantity;
+
+    public Product(String name, double price, int quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
+    }
+}
+
+// Cart класы
+class Cart {
+    ArrayList<Product> items = new ArrayList<>();
+
+    public void addProduct(Product product) {
+        items.add(product);
+        System.out.println(product.name + " себетке қосылды.");
+    }
+
+    public void showCart() {
+        double total = 0;
+        System.out.println("\nСебет:");
+        for (Product p : items) {
+            System.out.println(p.name + " - " + p.price + " тг");
+            total += p.price;
+        }
+        System.out.println("Жалпы сумма: " + total + " тг");
+    }
+}
+
+// Main класс
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Тауарлар
+        ArrayList<Product> products = new ArrayList<>();
+        products.add(new Product("Телефон", 150000, 10));
+        products.add(new Product("Ноутбук", 350000, 5));
+        products.add(new Product("Құлаққап", 20000, 20));
+
+        Cart cart = new Cart();
+
+        while (true) {
+            System.out.println("\n1. Тауарларды көру");
+            System.out.println("2. Себетке қосу");
+            System.out.println("3. Себетті көру");
+            System.out.println("4. Шығу");
+            System.out.print("Таңдау: ");
+
+            int choice = sc.nextInt();
+
+            if (choice == 1) {
+                System.out.println("\nТауарлар:");
+                for (int i = 0; i < products.size(); i++) {
+                    Product p = products.get(i);
+                    System.out.println(i + ". " + p.name + " - " + p.price + " тг");
+                }
+            }
+
+            else if (choice == 2) {
+                System.out.print("Тауар номері: ");
+                int index = sc.nextInt();
+                if (index >= 0 && index < products.size()) {
+                    cart.addProduct(products.get(index));
+                }
+            }
+
+            else if (choice == 3) {
+                cart.showCart();
+            }
+
+            else if (choice == 4) {
+                System.out.println("Шығу...");
+                break;
+            }
+        }
+    }
+}
